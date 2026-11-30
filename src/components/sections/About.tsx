@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { MapPin, PenTool, Sparkles } from "lucide-react";
 import { site, tools } from "@/content/site";
+import { ToolLogo } from "@/components/ui/ToolLogo";
 import { Portrait } from "@/components/sections/Portrait";
 import { SplitReveal } from "@/components/ui/SplitReveal";
 import { WordReveal } from "@/components/ui/WordReveal";
@@ -107,10 +108,10 @@ export function About() {
               <div className="relative flex flex-col gap-10">
                 <span
                   aria-hidden
-                  className="flex h-14 w-14 items-center justify-center rounded-xl border-2 text-xl font-bold transition-transform duration-500 ease-out-expo group-hover:-rotate-6 group-hover:scale-110"
-                  style={{ borderColor: t.color, color: t.color, background: "#161616" }}
+                  className="block h-14 w-14 transition-transform duration-500 ease-out-expo group-hover:-rotate-6 group-hover:scale-110 md:h-16 md:w-16"
+                  style={{ filter: `drop-shadow(0 8px 24px ${t.color}33)` }}
                 >
-                  {t.short}
+                  <ToolLogo name={t.name} className="h-full w-full" />
                 </span>
                 <div className="flex flex-col gap-1">
                   <span className="title-2 text-paper">{t.name}</span>

@@ -63,7 +63,7 @@ export const tools: Tool[] = [
   { name: "Adobe Photoshop", short: "Ps", color: "#31A8FF", description: "Retouche, montage et compositions" },
   { name: "Adobe Illustrator", short: "Ai", color: "#FF9A00", description: "Logos, vecteurs et identités" },
   { name: "Adobe InDesign", short: "Id", color: "#FF3366", description: "Mise en page et print" },
-  { name: "Figma", short: "Fg", color: "#A259FF", description: "Maquettes et design social media" },
+  { name: "Canva", short: "Ca", color: "#00C4CC", description: "Visuels social media et déclinaisons rapides" },
 ];
 
 export const navLinks = [
