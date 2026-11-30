@@ -15,11 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!project) return {};
   return {
     title: `${project.title}, ${project.category}`,
-    description: project.placeholder ? `Projet ${project.category.toLowerCase()} par Said Ibidarne.` : project.summary,
+    description: project.summary,
     alternates: { canonical: `/projets/${project.slug}` },
-    // Placeholder pages are not indexed until they hold real work.
-    robots: project.placeholder ? { index: false, follow: true } : undefined,
-    openGraph: project.cover ? { images: [project.cover] } : undefined,
+    openGraph: project.images[0] ? { images: [project.images[0].src] } : undefined,
   };
 }
 

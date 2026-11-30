@@ -27,13 +27,14 @@ Dans `src/content/site.ts`, objet `contact` : e-mail, téléphone, WhatsApp (for
 Optionnel : `formEndpoint` (Formspree, Getform…) pour recevoir les messages du formulaire. Sans lui, le formulaire ouvre la messagerie du visiteur avec le message prérempli vers votre e-mail.
 
 ### 3. Vos projets
-Dans `src/content/projects.ts`, chaque entrée est un emplacement (`placeholder: true`), une par catégorie.
-Pour publier un vrai projet :
-1. Déposez les images dans `public/images/projets/<slug>/` (JPG ou WebP, 2000 px de large max).
-2. Renseignez `title`, `client`, `year`, `cover`, `summary`, `concept`, `identity`, `palette`, `typography`, `gallery`, `results`.
-3. Passez `placeholder` à `false` : la page devient indexable et apparaît dans le sitemap.
+Les fichiers originaux sont dans `les projets/`. Le site utilise leurs versions optimisées (WebP, 1800 px max).
+Pour ajouter ou modifier un projet :
+1. Déposez l'image dans `les projets/`.
+2. Ajoutez son chemin dans `manifest`, dans `scripts/optimize-projects.js` (la 1re image d'un projet sert de couverture).
+3. Lancez `node scripts/optimize-projects.js`.
+4. Dans `src/content/projects.ts`, renseignez les textes du projet. `client` et `year` sont facultatifs : ajoutez‑les seulement s'ils sont exacts.
 
-Vous pouvez ajouter, supprimer ou réordonner les projets librement. Sans image, une composition graphique générée sert de visuel.
+L'ordre du tableau `projects` est l'ordre d'affichage sur l'accueil.
 
 ### 4. Outils et services
 `tools` et `services` dans `src/content/site.ts`. Pour un service, `image` permet de remplacer l'aperçu généré par une vraie image.

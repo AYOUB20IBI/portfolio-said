@@ -1,0 +1,442 @@
+{
+  "match-day": {
+    "images": [
+      {
+        "src": "/images/projets/match-day/01.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/match-day/02.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/match-day/03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/match-day/04.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/match-day/05.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/match-day/06.webp",
+        "w": 896,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/match-day/07.webp",
+        "w": 1013,
+        "h": 1800
+      },
+      {
+        "src": "/images/projets/match-day/08.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/match-day/09.webp",
+        "w": 1080,
+        "h": 1350
+      }
+    ],
+    "palette": [
+      {
+        "name": "Rouge",
+        "hex": "#FB0204"
+      },
+      {
+        "name": "Bleu",
+        "hex": "#0204A9"
+      },
+      {
+        "name": "Blanc",
+        "hex": "#FCFCFC"
+      },
+      {
+        "name": "Noir",
+        "hex": "#191616"
+      }
+    ]
+  },
+  "ain-saiss": {
+    "images": [
+      {
+        "src": "/images/projets/ain-saiss/01.webp",
+        "w": 1008,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/ain-saiss/02.webp",
+        "w": 1008,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/ain-saiss/03.webp",
+        "w": 1008,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/ain-saiss/04.webp",
+        "w": 1008,
+        "h": 1350
+      }
+    ],
+    "palette": [
+      {
+        "name": "Bleu",
+        "hex": "#016BC6"
+      },
+      {
+        "name": "Bleu 2",
+        "hex": "#98C4EC"
+      },
+      {
+        "name": "Bleu profond",
+        "hex": "#000437"
+      },
+      {
+        "name": "Bleu profond 2",
+        "hex": "#022877"
+      }
+    ]
+  },
+  "food-boissons": {
+    "images": [
+      {
+        "src": "/images/projets/food-boissons/01.webp",
+        "w": 1800,
+        "h": 1800
+      },
+      {
+        "src": "/images/projets/food-boissons/02.webp",
+        "w": 1800,
+        "h": 1800
+      },
+      {
+        "src": "/images/projets/food-boissons/03.webp",
+        "w": 800,
+        "h": 800
+      },
+      {
+        "src": "/images/projets/food-boissons/04.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/food-boissons/05.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/food-boissons/06.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/food-boissons/07.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/food-boissons/08.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/food-boissons/09.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/food-boissons/10.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/food-boissons/11.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/food-boissons/12.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/food-boissons/13.webp",
+        "w": 1080,
+        "h": 1080
+      }
+    ],
+    "palette": [
+      {
+        "name": "Orange",
+        "hex": "#F97601"
+      },
+      {
+        "name": "Orange pâle",
+        "hex": "#FCE8C3"
+      },
+      {
+        "name": "Orange 2",
+        "hex": "#D5BD9B"
+      },
+      {
+        "name": "Rouge",
+        "hex": "#970405"
+      }
+    ]
+  },
+  "cafe-ourika": {
+    "images": [
+      {
+        "src": "/images/projets/cafe-ourika/01.webp",
+        "w": 1048,
+        "h": 1800
+      },
+      {
+        "src": "/images/projets/cafe-ourika/02.webp",
+        "w": 1134,
+        "h": 1600
+      },
+      {
+        "src": "/images/projets/cafe-ourika/03.webp",
+        "w": 1134,
+        "h": 1600
+      }
+    ],
+    "palette": [
+      {
+        "name": "Blanc",
+        "hex": "#F6EAE5"
+      },
+      {
+        "name": "Orange",
+        "hex": "#EAC699"
+      },
+      {
+        "name": "Orange 2",
+        "hex": "#B69989"
+      },
+      {
+        "name": "Vert profond",
+        "hex": "#363B1A"
+      }
+    ]
+  },
+  "copy-home": {
+    "images": [
+      {
+        "src": "/images/projets/copy-home/01.webp",
+        "w": 420,
+        "h": 595
+      },
+      {
+        "src": "/images/projets/copy-home/02.webp",
+        "w": 420,
+        "h": 595
+      }
+    ],
+    "palette": [
+      {
+        "name": "Blanc",
+        "hex": "#FEFDFD"
+      },
+      {
+        "name": "Noir",
+        "hex": "#030303"
+      },
+      {
+        "name": "Gris clair",
+        "hex": "#C7C7C7"
+      },
+      {
+        "name": "Gris",
+        "hex": "#999798"
+      }
+    ]
+  },
+  "campagnes-services": {
+    "images": [
+      {
+        "src": "/images/projets/campagnes-services/01.webp",
+        "w": 1800,
+        "h": 1680
+      },
+      {
+        "src": "/images/projets/campagnes-services/02.webp",
+        "w": 1440,
+        "h": 1800
+      },
+      {
+        "src": "/images/projets/campagnes-services/03.webp",
+        "w": 1080,
+        "h": 1350
+      },
+      {
+        "src": "/images/projets/campagnes-services/04.webp",
+        "w": 1440,
+        "h": 1800
+      }
+    ],
+    "palette": [
+      {
+        "name": "Bleu",
+        "hex": "#1B3A9A"
+      },
+      {
+        "name": "Bleu profond",
+        "hex": "#0A1854"
+      },
+      {
+        "name": "Jaune",
+        "hex": "#E7D727"
+      },
+      {
+        "name": "Orange",
+        "hex": "#A98968"
+      }
+    ]
+  },
+  "sports-man": {
+    "images": [
+      {
+        "src": "/images/projets/sports-man/01.webp",
+        "w": 1276,
+        "h": 907
+      },
+      {
+        "src": "/images/projets/sports-man/02.webp",
+        "w": 1276,
+        "h": 907
+      }
+    ],
+    "palette": [
+      {
+        "name": "Vert profond",
+        "hex": "#192618"
+      },
+      {
+        "name": "Anthracite",
+        "hex": "#495644"
+      },
+      {
+        "name": "Gris",
+        "hex": "#8B9688"
+      },
+      {
+        "name": "Jaune",
+        "hex": "#F7B928"
+      }
+    ]
+  },
+  "bm2g-trading": {
+    "images": [
+      {
+        "src": "/images/projets/bm2g-trading/01.webp",
+        "w": 1600,
+        "h": 1172
+      },
+      {
+        "src": "/images/projets/bm2g-trading/02.webp",
+        "w": 1600,
+        "h": 1172
+      }
+    ],
+    "palette": [
+      {
+        "name": "Bleu",
+        "hex": "#17387B"
+      },
+      {
+        "name": "Blanc",
+        "hex": "#FCFCFC"
+      },
+      {
+        "name": "Rouge",
+        "hex": "#E02D31"
+      },
+      {
+        "name": "Bleu 2",
+        "hex": "#8697BA"
+      }
+    ]
+  },
+  "menu-cafe-jus": {
+    "images": [
+      {
+        "src": "/images/projets/menu-cafe-jus/01.webp",
+        "w": 1134,
+        "h": 850
+      },
+      {
+        "src": "/images/projets/menu-cafe-jus/02.webp",
+        "w": 1134,
+        "h": 850
+      },
+      {
+        "src": "/images/projets/menu-cafe-jus/03.webp",
+        "w": 1029,
+        "h": 1800
+      }
+    ],
+    "palette": [
+      {
+        "name": "Bleu profond",
+        "hex": "#182846"
+      },
+      {
+        "name": "Olive",
+        "hex": "#575536"
+      },
+      {
+        "name": "Blanc",
+        "hex": "#FDFDFC"
+      },
+      {
+        "name": "Noir",
+        "hex": "#050508"
+      }
+    ]
+  },
+  "flyers-publicitaires": {
+    "images": [
+      {
+        "src": "/images/projets/flyers-publicitaires/01.webp",
+        "w": 595,
+        "h": 842
+      },
+      {
+        "src": "/images/projets/flyers-publicitaires/02.webp",
+        "w": 595,
+        "h": 842
+      }
+    ],
+    "palette": [
+      {
+        "name": "Rouge",
+        "hex": "#861811"
+      },
+      {
+        "name": "Orange",
+        "hex": "#EA9727"
+      },
+      {
+        "name": "Gris clair",
+        "hex": "#E8E8E7"
+      },
+      {
+        "name": "Orange 2",
+        "hex": "#B56426"
+      }
+    ]
+  }
+}

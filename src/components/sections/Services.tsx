@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { services } from "@/content/site";
-import { projects } from "@/content/projects";
-
-/* Service index → project used for its preview visual */
-const previewProject = [0, 1, 2, 3, 5, 4, 7].map((i) => projects[i]);
+import { getProject } from "@/content/projects";
 import { Media } from "@/components/ui/Media";
+
+/* Service index → real visual shown in its preview (none yet for identity, logo and packaging). */
+const previewSlug: (string | null)[] = [null, null, null, "ain-saiss", "copy-home", "food-boissons", "match-day"];
+const previewSrc = previewSlug.map((s) => (s ? getProject(s)?.images[0]?.src : undefined));
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 
 export function Services() {
@@ -96,7 +97,7 @@ export function Services() {
               className="absolute inset-0 transition-opacity duration-300"
               style={{ opacity: hover === i ? 1 : 0 }}
             >
-              <Media src={s.image} alt="" art={s.art} brand={previewProject[i]?.brand} scene={previewProject[i]?.coverScene} sizes="224px" />
+              <Media src={s.image || previewSrc[i]} alt="" art={s.art} className="object-top" sizes="224px" />
             </div>
           ))}
         </div>
@@ -158,7 +159,7 @@ export function Services() {
                       style={{ fontSize: "clamp(2.25rem, 7vw, 7.5rem)" }}
                     >
                       <div className="relative aspect-[4/3] overflow-hidden rounded-lg md:hidden">
-                        <Media src={s.image} alt="" art={s.art} brand={previewProject[i]?.brand} scene={previewProject[i]?.coverScene} sizes="100vw" />
+                        <Media src={s.image || previewSrc[i]} alt="" art={s.art} className="object-top" sizes="100vw" />
                       </div>
                       <p className="body-3 text-paper/80 md:col-span-6 md:text-lg">{s.description}</p>
                       <ul className="flex flex-wrap content-start gap-2 md:col-span-5 md:col-start-8">

@@ -1,23 +1,25 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  PROJETS — un objet par projet.
+ *  PROJETS — un objet par projet, dans l'ordre d'affichage.
  *
- *  Les projets ci-dessous sont des PROJETS CONCEPTUELS : marques
- *  fictives et visuels générés pour présenter la mise en page.
- *  Ils sont signalés comme tels sur le site (client : « Projet conceptuel »).
+ *  Les images viennent du dossier « les projets/ ». Pour les
+ *  (ré)optimiser après un ajout ou une modification :
+ *    1. Ajoutez le fichier dans « les projets/ »
+ *    2. Ajoutez son chemin dans `manifest` (scripts/optimize-projects.js)
+ *    3. Lancez : node scripts/optimize-projects.js
+ *  Le script écrit les .webp dans public/images/projets/<slug>/ et
+ *  met à jour src/content/project-media.json (dimensions).
  *
- *  Pour publier un vrai projet :
- *    1. Déposez vos images dans /public/images/projets/<slug>/
- *    2. Renseignez `cover` et `gallery` avec leurs chemins
- *    3. Remplacez titre, client, textes, couleurs et typographies
- *  Une image réelle (`cover`, `gallery`) remplace toujours le visuel généré.
+ *  `client` et `year` sont optionnels : renseignez‑les seulement
+ *  si l'information est exacte. Ils s'affichent alors sur la page.
  * ─────────────────────────────────────────────────────────────
  */
 
-import type { Brand, Scene } from "@/components/ui/BrandArt";
+import media from "./project-media.json";
 
 export type ProjectColor = { name: string; hex: string };
 export type ProjectFont = { name: string; usage: string };
+export type ProjectImage = { src: string; w: number; h: number };
 
 export type Project = {
   slug: string;
@@ -25,235 +27,251 @@ export type Project = {
   category: string;
   year?: string;
   client?: string;
-  /** Image principale réelle, ex. "/images/projets/mon-projet/cover.jpg" */
-  cover?: string;
-  /** Variante de secours de la composition générée. */
-  art: number;
-  /** Marque fictive utilisée pour générer les visuels (projets conceptuels). */
-  brand?: Brand;
-  /** Scène générée utilisée comme couverture. */
-  coverScene?: Scene;
-  /** Scènes générées affichées comme mockups quand `gallery` est vide. */
-  scenes?: Scene[];
+  /** Type et format des livrables, ex. « Publications 4:5 ». */
+  format: string;
   summary: string;
   concept: string;
   identity: string;
   palette: ProjectColor[];
-  typography: ProjectFont[];
-  /** Mockups réels, ex. ["/images/projets/mon-projet/01.jpg"] */
-  gallery: string[];
+  /** Laisser vide si les polices ne sont pas connues : la section est masquée. */
+  typography?: ProjectFont[];
   results: string;
-  /** true = emplacement vide à remplir (affiche un avertissement). */
-  placeholder: boolean;
+  /** Visuels du projet ; le premier sert de couverture. */
+  images: ProjectImage[];
+  /** Composition générée de secours si aucune image. */
+  art: number;
 };
 
-const CONCEPT = "Projet conceptuel";
-const fonts = (titles: string, text: string): ProjectFont[] => [
-  { name: "Geist Bold", usage: titles },
-  { name: "Geist Mono", usage: text },
-];
+/** Catégories du filtre de la galerie (ordre des onglets). */
+export const galleryGroups = ["Affiches sportives", "Réseaux sociaux", "Publicité", "Menus", "Flyers & print"] as const;
+export type GalleryGroup = (typeof galleryGroups)[number];
+
+/** Projet → catégorie de la galerie. */
+const groupOf: Record<string, GalleryGroup> = {
+  "match-day": "Affiches sportives",
+  "food-boissons": "Réseaux sociaux",
+  "ain-saiss": "Publicité",
+  "campagnes-services": "Publicité",
+  "cafe-ourika": "Menus",
+  "sports-man": "Menus",
+  "menu-cafe-jus": "Menus",
+  "copy-home": "Flyers & print",
+  "bm2g-trading": "Flyers & print",
+  "flyers-publicitaires": "Flyers & print",
+};
+
+const img = (slug: keyof typeof media): ProjectImage[] => media[slug].images;
 
 export const projects: Project[] = [
   {
-    slug: "noura-cafe",
-    title: "Noura Café",
-    category: "Identité visuelle",
-    year: "2026",
-    client: CONCEPT,
-    art: 0,
-    brand: { name: "Noura Café", tagline: "Torréfié à Casablanca", mark: "N", markShape: "arch", colors: ["#2B1A12", "#E8B04A", "#2B1A12", "#F4EBDD"] },
-    coverScene: "cover",
-    scenes: ["cards", "pack", "social"],
-    summary: "Identité complète pour un café de spécialité imaginaire à Casablanca.",
+    slug: "match-day",
+    title: "Match Day",
+    category: "Affiches sportives",
+    format: "Affiches et stories, 4:5 et 9:16",
+    summary: "Série d'affiches d'avant‑match pour le football et l'UFC.",
     concept:
-      "Créer une marque chaleureuse et contemporaine pour un café de quartier qui torréfie lui-même ses grains. L'arche du logo évoque les portes de la médina et la forme d'une tasse vue de profil.",
+      "Annoncer une rencontre en un coup d'œil. L'affiche doit transmettre l'énergie du match, les équipes et l'heure avant même que l'on lise le texte.",
     identity:
-      "Un monogramme en arche, une palette inspirée du grain torréfié et du miel, une grille simple déclinée sur les gobelets, les sachets de café et les réseaux sociaux.",
+      "Détourage des joueurs, montages photo, effets de lumière et typographies expressives. Chaque visuel reprend l'univers de l'équipe : rouge et vert pour le Maroc, bleu ciel pour Manchester City, ambiance salle de cinéma pour le Clásico.",
     palette: [
-      { name: "Torréfié", hex: "#2B1A12" },
-      { name: "Miel", hex: "#E8B04A" },
-      { name: "Crème", hex: "#F4EBDD" },
-      { name: "Terre", hex: "#8C5A3C" },
+      { name: "Rouge match", hex: "#FB0204" },
+      { name: "Bleu nuit", hex: "#0204A9" },
+      { name: "Blanc", hex: "#FCFCFC" },
+      { name: "Noir", hex: "#191616" },
     ],
-    typography: fonts("Nom de marque, titres et menus", "Prix, origines du café, mentions"),
-    gallery: [],
-    results:
-      "Un système prêt à l'emploi : logo et variantes, cartes de visite, sachets de café, gabarits de publications. Projet d'étude réalisé pour démontrer une démarche d'identité complète.",
-    placeholder: false,
-  },
-  {
-    slug: "riad-ilham",
-    title: "Riad Ilham",
-    category: "Création de logos",
-    year: "2026",
-    client: CONCEPT,
-    art: 1,
-    brand: { name: "Riad Ilham", tagline: "Maison d'hôtes · Marrakech", mark: "RI", markShape: "diamond", colors: ["#123B3A", "#D9A86C", "#123B3A", "#F3EEE4"] },
-    coverScene: "cover",
-    scenes: ["stationery", "sign", "cards"],
-    summary: "Logo et monogramme pour une maison d'hôtes imaginaire à Marrakech.",
-    concept:
-      "Un logo qui exprime le calme d'un patio et le raffinement de l'artisanat marocain, lisible en petit format sur une clé de chambre comme en grand sur la façade.",
-    identity:
-      "Un losange inspiré du zellige, des initiales serrées au centre et une couleur vert profond associée à un doré sable.",
-    palette: [
-      { name: "Patio", hex: "#123B3A" },
-      { name: "Sable doré", hex: "#D9A86C" },
-      { name: "Chaux", hex: "#F3EEE4" },
-      { name: "Cèdre", hex: "#5E3B2A" },
-    ],
-    typography: fonts("Monogramme et nom", "Coordonnées et signalétique"),
-    gallery: [],
-    results: "Logo principal, monogramme, papeterie et enseigne. Exercice de création réalisé pour le portfolio.",
-    placeholder: false,
-  },
-  {
-    slug: "zafrana",
-    title: "Zafrana",
-    category: "Packaging",
-    year: "2026",
-    client: CONCEPT,
-    art: 2,
-    brand: { name: "Zafrana", tagline: "Safran pur du Maroc", mark: "Z", markShape: "circle", colors: ["#5B1236", "#F2A81D", "#5B1236", "#FFF6E8"] },
-    coverScene: "pack",
-    scenes: ["cover", "poster", "social"],
-    summary: "Packaging premium pour une marque de safran imaginaire.",
-    concept:
-      "Mettre en valeur un produit rare et précieux par un emballage simple, contrasté et facile à reconnaître en rayon comme en boutique de souvenirs.",
-    identity: "Un cercle couleur pistil sur un fond grenat profond, une étiquette claire pour les informations et une typographie franche.",
-    palette: [
-      { name: "Grenat", hex: "#5B1236" },
-      { name: "Pistil", hex: "#F2A81D" },
-      { name: "Ivoire", hex: "#FFF6E8" },
-      { name: "Violet crocus", hex: "#7D5BA6" },
-    ],
-    typography: fonts("Nom du produit", "Poids, origine, mentions légales"),
-    gallery: [],
-    results: "Boîte, étiquette et visuels de lancement. Étude de packaging réalisée pour le portfolio.",
-    placeholder: false,
-  },
-  {
-    slug: "nuit-des-couleurs",
-    title: "Nuit des Couleurs",
-    category: "Affiches publicitaires",
-    year: "2026",
-    client: CONCEPT,
+    results: "9 visuels prêts à publier sur Instagram, Facebook et en story : football européen, Botola, sélection marocaine et UFC.",
+    images: img("match-day"),
     art: 3,
-    brand: { name: "Nuit Couleurs", tagline: "Festival · Agadir", mark: "NC", markShape: "square", colors: ["#1438A6", "#FF5A36", "#FFFFFF", "#F5F5F0"] },
-    coverScene: "poster",
-    scenes: ["cover", "social", "poster"],
-    summary: "Série d'affiches pour un festival culturel imaginaire.",
-    concept: "Une affiche visible de loin, qui donne envie en un coup d'œil : typographie géante, une forme forte et deux couleurs qui vibrent ensemble.",
-    identity: "Bleu profond et orange vif, grand cercle central, alternance de lettres pleines et en contour.",
-    palette: [
-      { name: "Bleu nuit", hex: "#1438A6" },
-      { name: "Corail", hex: "#FF5A36" },
-      { name: "Blanc", hex: "#FFFFFF" },
-      { name: "Encre", hex: "#0B0B0B" },
-    ],
-    typography: fonts("Titre de l'affiche", "Dates, lieu, partenaires"),
-    gallery: [],
-    results: "Affiche principale, déclinaisons et visuels pour les réseaux. Exercice d'affiche réalisé pour le portfolio.",
-    placeholder: false,
   },
   {
-    slug: "atlas-fit",
-    title: "Atlas Fit",
-    category: "Design pour réseaux sociaux",
-    year: "2026",
-    client: CONCEPT,
-    art: 5,
-    brand: { name: "Atlas Fit", tagline: "Salle de sport", mark: "AF", markShape: "square", colors: ["#111111", "#C8FF00", "#111111", "#F5F5F0"] },
-    coverScene: "social",
-    scenes: ["cover", "poster", "cards"],
-    summary: "Kit de publications et stories pour une salle de sport imaginaire.",
-    concept: "Donner une présence régulière et reconnaissable sur Instagram grâce à des gabarits que l'équipe peut remplir elle-même.",
-    identity: "Contraste noir et citron, gros titres, formats carré et story, codes couleur par type de contenu.",
+    slug: "ain-saiss",
+    title: "Aïn Saïss",
+    category: "Campagne publicitaire",
+    format: "Publications 4:5",
+    summary: "Campagne de visuels pour l'eau minérale Aïn Saïss, autour du sport et de la fraîcheur.",
+    concept:
+      "Associer la bouteille au mouvement : tennis, padel, vestiaire et balade au soleil. Une accroche courte par visuel : « Dépassez vos limites naturellement », « Emportez la fraîcheur », « Prêt pour le prochain défi », « Bougez. Vivez. Rafraîchissez‑vous. »",
+    identity:
+      "Un univers bleu fidèle à la marque, des accroches en capitales blanches avec un accent vert, et la bouteille toujours au premier plan.",
     palette: [
-      { name: "Noir", hex: "#111111" },
-      { name: "Citron", hex: "#C8FF00" },
-      { name: "Blanc cassé", hex: "#F5F5F0" },
-      { name: "Gris acier", hex: "#5A5A5A" },
+      { name: "Bleu Saïss", hex: "#016BC6" },
+      { name: "Bleu ciel", hex: "#98C4EC" },
+      { name: "Bleu marine", hex: "#022877" },
+      { name: "Nuit", hex: "#000437" },
     ],
-    typography: fonts("Accroches et chiffres", "Horaires et détails"),
-    gallery: [],
-    results: "Gabarits de posts, stories et couvertures de reels. Projet d'étude réalisé pour le portfolio.",
-    placeholder: false,
-  },
-  {
-    slug: "tadelakt-studio",
-    title: "Tadelakt Studio",
-    category: "Supports d'impression",
-    year: "2026",
-    client: CONCEPT,
+    results: "4 visuels cohérents entre eux, pensés pour être publiés en série sur les réseaux sociaux.",
+    images: img("ain-saiss"),
     art: 4,
-    brand: { name: "Tadelakt", tagline: "Studio d'architecture", mark: "T", markShape: "square", colors: ["#3A3532", "#C9784A", "#F2EDE6", "#F2EDE6"] },
-    coverScene: "stationery",
-    scenes: ["cards", "cover", "poster"],
-    summary: "Papeterie et brochure pour un studio d'architecture imaginaire.",
-    concept: "Des supports imprimés sobres et tactiles, qui rappellent la matière du tadelakt et laissent respirer les images de projets.",
-    identity: "Teintes minérales, marges généreuses, un carré terracotta comme repère sur chaque document.",
-    palette: [
-      { name: "Pierre", hex: "#3A3532" },
-      { name: "Terracotta", hex: "#C9784A" },
-      { name: "Chaux", hex: "#F2EDE6" },
-      { name: "Argile", hex: "#A89C8E" },
-    ],
-    typography: fonts("Titres de brochure", "Légendes et coordonnées"),
-    gallery: [],
-    results: "Cartes de visite, papier à en-tête, enveloppes et brochure. Étude de supports print réalisée pour le portfolio.",
-    placeholder: false,
   },
   {
-    slug: "boulangerie-amlou",
-    title: "Boulangerie Amlou",
-    category: "Enseignes et habillage commercial",
-    year: "2026",
-    client: CONCEPT,
-    art: 7,
-    brand: { name: "Amlou", tagline: "Boulangerie artisanale", mark: "A", markShape: "arch", colors: ["#6B3E1F", "#F6C453", "#6B3E1F", "#FFF4E2"] },
-    coverScene: "sign",
-    scenes: ["cover", "pack", "stationery"],
-    summary: "Enseigne et habillage de façade pour une boulangerie imaginaire.",
-    concept: "Une façade qu'on remarque depuis le trottoir d'en face, avec un store rayé et une enseigne lisible de jour comme de nuit.",
-    identity: "Brun pain grillé et jaune blé, arche en écho au four traditionnel, store rayé aux couleurs de la marque.",
+    slug: "food-boissons",
+    title: "Food & boissons",
+    category: "Réseaux sociaux",
+    format: "Publications carrées 1:1",
+    summary: "Publications promotionnelles pour restaurants, snacks, glaciers et cafés.",
+    concept:
+      "Donner envie en une seconde : le produit au centre, une offre lisible (réduction, prix, livraison) et un appel clair à commander.",
+    identity:
+      "Détourage et mise en scène des produits, ingrédients et éclaboussures en mouvement, couleurs vives adaptées à chaque produit et badges promotionnels.",
     palette: [
-      { name: "Croûte", hex: "#6B3E1F" },
-      { name: "Blé", hex: "#F6C453" },
-      { name: "Farine", hex: "#FFF4E2" },
-      { name: "Amande", hex: "#C99A6B" },
+      { name: "Orange", hex: "#F97601" },
+      { name: "Crème", hex: "#FCE8C3" },
+      { name: "Sable", hex: "#D5BD9B" },
+      { name: "Rouge brique", hex: "#970405" },
     ],
-    typography: fonts("Enseigne et vitrine", "Horaires et étiquettes produits"),
-    gallery: [],
-    results: "Enseigne principale, enseigne drapeau, store, vitrophanie et sacs. Exercice d'habillage commercial réalisé pour le portfolio.",
-    placeholder: false,
+    results: "13 visuels : burgers, pizzas, biryani, glaces, cafés, jus et salade de fruits.",
+    images: img("food-boissons"),
+    art: 5,
   },
   {
-    slug: "serie-portraits",
-    title: "Série Portraits",
-    category: "Retouche photo",
-    year: "2026",
-    client: CONCEPT,
+    slug: "cafe-ourika",
+    title: "Café Ourika",
+    category: "Menu",
+    format: "Menus imprimés, français et arabe",
+    summary: "Menus du café Ourika, en français et en arabe.",
+    concept:
+      "Un menu clair et chaleureux où chacun trouve vite sa boisson ou son petit‑déjeuner, dans les deux langues de la clientèle.",
+    identity:
+      "Fond crème, grains de café et tasse dessinée en filigrane, prix alignés pour une lecture rapide. La carte des petits‑déjeuners met en avant chaque formule avec une photo et des motifs marocains.",
+    palette: [
+      { name: "Crème", hex: "#F6EAE5" },
+      { name: "Caramel", hex: "#EAC699" },
+      { name: "Taupe", hex: "#B69989" },
+      { name: "Vert olive", hex: "#363B1A" },
+    ],
+    results: "3 supports : carte des boissons en français, sa version arabe et la carte des petits‑déjeuners.",
+    images: img("cafe-ourika"),
+    art: 0,
+  },
+  {
+    slug: "copy-home",
+    title: "Copy Home",
+    category: "Flyers & print",
+    format: "Flyers A5",
+    summary: "Flyers pour Copy Home, papeterie et imprimerie à Casablanca.",
+    concept:
+      "Présenter l'offre de la papeterie en deux temps : un flyer pour la rentrée scolaire et un flyer pour les services d'impression au quotidien.",
+    identity:
+      "Le noir et l'orange de la marque, un pictogramme par service et des mises en scène produits pour rendre l'offre concrète.",
+    palette: [
+      { name: "Blanc", hex: "#FEFDFD" },
+      { name: "Noir", hex: "#030303" },
+      { name: "Gris clair", hex: "#C7C7C7" },
+      { name: "Gris", hex: "#999798" },
+    ],
+    results: "2 flyers prêts à imprimer : « Spécial rentrée scolaire » et « Votre partenaire au quotidien ».",
+    images: img("copy-home"),
     art: 6,
-    brand: { name: "Portraits", tagline: "Retouche et étalonnage", mark: "RP", markShape: "circle", colors: ["#0B0B0B", "#C8FF00", "#0B0B0B", "#F5F5F0"] },
-    coverScene: "photo",
-    scenes: ["photo", "poster", "social"],
-    summary: "Démonstration de retouche portrait : peau, lumière et noir et blanc.",
-    concept: "Montrer une retouche naturelle : corriger sans effacer la personnalité, unifier la lumière et préparer l'image pour l'impression et le web.",
-    identity: "Comparaison avant / après, traitement monochrome contrasté, détourage propre pour l'intégration sur fond coloré.",
+  },
+  {
+    slug: "campagnes-services",
+    title: "Campagnes de services",
+    category: "Design publicitaire",
+    format: "Publications 4:5",
+    summary: "Visuels publicitaires pour la livraison, le nettoyage, les cours de langues et l'habillage de véhicules.",
+    concept:
+      "Expliquer un service en une image : un personnage, une promesse forte en arabe ou en français, et les informations utiles comme le délai ou le prix.",
+    identity:
+      "Montage photo, typographies arabes expressives et couleurs franches propres à chaque marque.",
     palette: [
-      { name: "Noir", hex: "#0B0B0B" },
-      { name: "Gris moyen", hex: "#7A7A7A" },
-      { name: "Blanc", hex: "#F5F5F0" },
-      { name: "Citron", hex: "#C8FF00" },
+      { name: "Bleu roi", hex: "#1B3A9A" },
+      { name: "Bleu nuit", hex: "#0A1854" },
+      { name: "Jaune", hex: "#E7D727" },
+      { name: "Sable", hex: "#A98968" },
     ],
-    typography: fonts("Titres de la série", "Annotations avant / après"),
-    gallery: [],
-    results: "Retouche peau, dodge & burn, conversion noir et blanc et détourage. Démonstration réalisée pour le portfolio.",
-    placeholder: false,
+    results: "4 visuels : livraison en 24 h, nettoyage à domicile, cours de langues et habillage de véhicules pour Vikolab.",
+    images: img("campagnes-services"),
+    art: 7,
+  },
+  {
+    slug: "sports-man",
+    title: "Sports Man",
+    category: "Menu",
+    format: "Menu trois volets",
+    summary: "Menu trois volets pour le café Sports Man.",
+    concept: "Un menu au style premium, avec une couverture forte et des pages intérieures faciles à parcourir.",
+    identity:
+      "Vert profond et doré, emblème à la torche, photos de café et de jus en couverture. À l'intérieur : boissons, petits‑déjeuners, omelettes et viennoiseries.",
+    palette: [
+      { name: "Vert profond", hex: "#192618" },
+      { name: "Vert de gris", hex: "#495644" },
+      { name: "Sauge", hex: "#8B9688" },
+      { name: "Doré", hex: "#F7B928" },
+    ],
+    results: "Recto et verso d'un menu trois volets prêt à imprimer.",
+    images: img("sports-man"),
+    art: 1,
+  },
+  {
+    slug: "bm2g-trading",
+    title: "BM2G Trading",
+    category: "Catalogue print",
+    format: "Catalogue deux pages",
+    summary: "Catalogue produits pour BM2G Trading : emballage et consommables techniques.",
+    concept: "Présenter un grand nombre de références sur une seule page sans perdre en lisibilité.",
+    identity:
+      "Le bleu et le rouge de la marque, chaque produit détouré dans une pastille avec son emplacement prix, et les coordonnées en pied de page.",
+    palette: [
+      { name: "Bleu", hex: "#17387B" },
+      { name: "Rouge", hex: "#E02D31" },
+      { name: "Bleu gris", hex: "#8697BA" },
+      { name: "Blanc", hex: "#FCFCFC" },
+    ],
+    results: "2 pages : solutions d'emballage et consommables techniques.",
+    images: img("bm2g-trading"),
+    art: 2,
+  },
+  {
+    slug: "menu-cafe-jus",
+    title: "Menu café & jus",
+    category: "Menu",
+    format: "Menu trois volets et carte",
+    summary: "Menu trois volets et carte des petits‑déjeuners au style bleu nuit et doré.",
+    concept: "Mettre en valeur boissons chaudes, jus et formules petit‑déjeuner avec une présentation soignée et lisible.",
+    identity:
+      "Bleu nuit, filets dorés, photos de cafés, de cocktails de fruits et de plats. La carte des petits‑déjeuners est bilingue, en français et en arabe.",
+    palette: [
+      { name: "Bleu nuit", hex: "#182846" },
+      { name: "Olive", hex: "#575536" },
+      { name: "Blanc", hex: "#FDFDFC" },
+      { name: "Noir", hex: "#050508" },
+    ],
+    results: "3 supports : couverture, pages intérieures et carte des petits‑déjeuners.",
+    images: img("menu-cafe-jus"),
+    art: 0,
+  },
+  {
+    slug: "flyers-publicitaires",
+    title: "Flyers publicitaires",
+    category: "Flyers",
+    format: "Flyers A4",
+    summary: "Flyers pour une agence de voyage et un restaurant.",
+    concept: "Un flyer qui vend une expérience : l'envie de voyager pour l'un, l'envie de passer à table pour l'autre.",
+    identity:
+      "Voyage : dégradé orange, destinations présentées dans des cercles et texte en arabe. Restaurant : fond rouge, plats en gros plan, le chef mis en avant et les numéros de commande bien visibles.",
+    palette: [
+      { name: "Rouge bordeaux", hex: "#861811" },
+      { name: "Orange", hex: "#EA9727" },
+      { name: "Gris clair", hex: "#E8E8E7" },
+      { name: "Cuivre", hex: "#B56426" },
+    ],
+    results: "2 flyers prêts à imprimer et à partager sur les réseaux.",
+    images: img("flyers-publicitaires"),
+    art: 4,
   },
 ];
 
+export type GalleryItem = ProjectImage & { slug: string; project: string; group: GalleryGroup; n: number };
+
+/** Every visual of every project, flattened for the gallery. Projects are interleaved so "Tout" mixes categories. */
+export const galleryItems: GalleryItem[] = (() => {
+  const lists = projects.map((p) => p.images.map((im, i) => ({ ...im, slug: p.slug, project: p.title, group: groupOf[p.slug] ?? "Publicité", n: i + 1 })));
+  const out: GalleryItem[] = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) lists.forEach((l) => l[i] && out.push(l[i]));
+  return out;
+})();
+
+export const cover = (p: Project): ProjectImage | undefined => p.images[0];
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 export const getNextProject = (slug: string) => {

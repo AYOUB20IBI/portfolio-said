@@ -5,3 +5,5 @@ out
 next-env.d.ts
 .env*.local
 .DS_Store
+# Fichiers sources lourds : le site utilise les versions optimisées de public/images/projets
+/les projets
