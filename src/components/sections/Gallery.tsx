@@ -106,7 +106,7 @@ export function Gallery() {
           </span>
         </h2>
         <p className="body-3 text-paper/70 md:col-span-4 md:text-lg">
-          Affiches, campagnes, menus, flyers et publications : filtrez par catégorie et cliquez sur un visuel pour
+          Posts pour les réseaux sociaux, flyers et menus : filtrez par catégorie et cliquez sur un visuel pour
           le voir en grand.
         </p>
       </div>
@@ -138,9 +138,9 @@ export function Gallery() {
       </div>
 
       {/* Masonry: every visual at its natural ratio */}
-      <ul data-grid aria-live="polite" className="mt-8 columns-2 gap-3 md:mt-12 md:columns-3 md:gap-4 xl:columns-4">
+      <ul data-grid aria-live="polite" className="mt-8 columns-1 gap-4 sm:columns-2 md:mt-12 md:columns-3 xl:columns-4">
         {items.map((it, i) => (
-          <li key={it.src} data-g className="mb-3 break-inside-avoid md:mb-4">
+          <li key={it.src} data-g className="mb-8 break-inside-avoid sm:mb-4">
             <button
               type="button"
               data-cursor="Agrandir"
@@ -153,7 +153,7 @@ export function Gallery() {
                 alt={`${it.project}, visuel ${it.n}`}
                 width={it.w}
                 height={it.h}
-                sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+                sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="h-auto w-full transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
               />
               <span aria-hidden className="absolute inset-0 rounded-lg ring-1 ring-inset ring-paper/10 transition-colors duration-300 group-hover:ring-accent" />
@@ -165,6 +165,11 @@ export function Gallery() {
                 <Expand className="h-4 w-4 shrink-0 text-paper" aria-hidden />
               </span>
             </button>
+            {/* Caption under each visual on small screens (no hover there) */}
+            <p className="mt-3 flex items-baseline justify-between gap-3 sm:hidden">
+              <span className="truncate title-3 text-paper">{it.project}</span>
+              <span className="shrink-0 caption-4 text-accent">{it.group}</span>
+            </p>
           </li>
         ))}
       </ul>

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { site } from "@/content/site";
+import { site, contact } from "@/content/site";
 import { AppProvider } from "@/components/providers/AppProvider";
 import { Preloader } from "@/components/layout/Preloader";
 import { Cursor } from "@/components/layout/Cursor";
@@ -50,6 +50,9 @@ const jsonLd = {
   jobTitle: site.role,
   address: { "@type": "PostalAddress", addressCountry: "MA" },
   url: site.url,
+  ...(contact.email && { email: `mailto:${contact.email}` }),
+  ...(contact.phone && { telephone: contact.phone.replace(/\s/g, "") }),
+  sameAs: [contact.instagram, contact.behance, contact.linkedin].filter(Boolean),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

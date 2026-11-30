@@ -43,21 +43,22 @@ export type Project = {
 };
 
 /** Catégories du filtre de la galerie (ordre des onglets). */
-export const galleryGroups = ["Affiches sportives", "Réseaux sociaux", "Publicité", "Menus", "Flyers & print"] as const;
+/* Les 3 catégories correspondent aux 3 dossiers de « les projets/ » : Flayer, MENU, poste social media. */
+export const galleryGroups = ["Posts réseaux sociaux", "Flyers", "Menus"] as const;
 export type GalleryGroup = (typeof galleryGroups)[number];
 
-/** Projet → catégorie de la galerie. */
+/** Projet → catégorie de la galerie (selon son dossier d'origine). */
 const groupOf: Record<string, GalleryGroup> = {
-  "match-day": "Affiches sportives",
-  "food-boissons": "Réseaux sociaux",
-  "ain-saiss": "Publicité",
-  "campagnes-services": "Publicité",
+  "match-day": "Posts réseaux sociaux",
+  "food-boissons": "Posts réseaux sociaux",
+  "ain-saiss": "Posts réseaux sociaux",
+  "campagnes-services": "Posts réseaux sociaux",
+  "copy-home": "Flyers",
+  "bm2g-trading": "Flyers",
+  "flyers-publicitaires": "Flyers",
   "cafe-ourika": "Menus",
   "sports-man": "Menus",
   "menu-cafe-jus": "Menus",
-  "copy-home": "Flyers & print",
-  "bm2g-trading": "Flyers & print",
-  "flyers-publicitaires": "Flyers & print",
 };
 
 const img = (slug: keyof typeof media): ProjectImage[] => media[slug].images;
@@ -265,7 +266,7 @@ export type GalleryItem = ProjectImage & { slug: string; project: string; group:
 
 /** Every visual of every project, flattened for the gallery. Projects are interleaved so "Tout" mixes categories. */
 export const galleryItems: GalleryItem[] = (() => {
-  const lists = projects.map((p) => p.images.map((im, i) => ({ ...im, slug: p.slug, project: p.title, group: groupOf[p.slug] ?? "Publicité", n: i + 1 })));
+  const lists = projects.map((p) => p.images.map((im, i) => ({ ...im, slug: p.slug, project: p.title, group: groupOf[p.slug] ?? "Posts réseaux sociaux", n: i + 1 })));
   const out: GalleryItem[] = [];
   for (let i = 0; lists.some((l) => i < l.length); i++) lists.forEach((l) => l[i] && out.push(l[i]));
   return out;

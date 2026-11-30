@@ -38,10 +38,10 @@ export const site = {
 
 /** Coordonnées. Rien n'est inventé : complétez avec vos vraies informations. */
 export const contact = {
-  email: "",
-  phone: "", // ex. "+212 6 00 00 00 00"
-  whatsapp: "", // numéro international sans espaces ni "+", ex. "212600000000"
-  instagram: "", // URL complète du profil
+  email: "saidibidarne@gmail.com",
+  phone: "+212 6 02 67 60 07", // ex. "+212 6 00 00 00 00"
+  whatsapp: "212602676007", // numéro international sans espaces ni "+", ex. "212600000000"
+  instagram: "https://www.instagram.com/said.ibi4/", // URL complète du profil
   behance: "", // URL complète du profil
   linkedin: "", // URL complète du profil
   /**

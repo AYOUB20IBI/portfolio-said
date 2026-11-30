@@ -18,10 +18,10 @@ const channels: Channel[] = [
   { label: "E‑mail", value: contact.email, href: contact.email ? `mailto:${contact.email}` : "", icon: AtSign },
   { label: "Téléphone", value: contact.phone, href: contact.phone ? `tel:${contact.phone.replace(/\s/g, "")}` : "", icon: Phone },
   { label: "WhatsApp", value: contact.whatsapp ? `+${contact.whatsapp}` : "", href: contact.whatsapp ? `https://wa.me/${contact.whatsapp}` : "", icon: MessageCircle, external: true },
-  { label: "Instagram", value: contact.instagram ? handle(contact.instagram) : "", href: contact.instagram, icon: Instagram, external: true },
+  { label: "Instagram", value: contact.instagram ? `@${handle(contact.instagram).split("/").pop()}` : "", href: contact.instagram, icon: Instagram, external: true },
   { label: "Behance", value: contact.behance ? handle(contact.behance) : "", href: contact.behance, icon: Palette, external: true },
   { label: "LinkedIn", value: contact.linkedin ? handle(contact.linkedin) : "", href: contact.linkedin, icon: Linkedin, external: true },
-];
+].filter((c) => c.value); // only channels that are filled in
 
 export function Contact() {
   const root = useRef<HTMLElement>(null);
