@@ -43,8 +43,8 @@ export type Project = {
 };
 
 /** Catégories du filtre de la galerie (ordre des onglets). */
-/* Les 3 catégories correspondent aux 3 dossiers de « les projets/ » : Flayer, MENU, poste social media. */
-export const galleryGroups = ["Posts réseaux sociaux", "Flyers", "Menus"] as const;
+/* Les catégories correspondent aux dossiers de « les projets/ » : poste social media et post, Flayer, MENU, Habillage. */
+export const galleryGroups = ["Posts réseaux sociaux", "Flyers", "Menus", "Habillage"] as const;
 export type GalleryGroup = (typeof galleryGroups)[number];
 
 /** Projet → catégorie de la galerie (selon son dossier d'origine). */
@@ -59,6 +59,11 @@ const groupOf: Record<string, GalleryGroup> = {
   "cafe-ourika": "Menus",
   "sports-man": "Menus",
   "menu-cafe-jus": "Menus",
+  "marketing-digital": "Posts réseaux sociaux",
+  "sante-medical": "Posts réseaux sociaux",
+  "voyage-distribution": "Posts réseaux sociaux",
+  "easy-deutsch-academy": "Habillage",
+  "copy-home-habillage": "Habillage",
 };
 
 const img = (slug: keyof typeof media): ProjectImage[] => media[slug].images;
@@ -80,9 +85,108 @@ export const projects: Project[] = [
       { name: "Blanc", hex: "#FCFCFC" },
       { name: "Noir", hex: "#191616" },
     ],
-    results: "9 visuels prêts à publier sur Instagram, Facebook et en story : football européen, Botola, sélection marocaine et UFC.",
+    results: "10 visuels prêts à publier sur Instagram, Facebook et en story : football européen, Botola, sélection marocaine (Next Match, Maroc contre Mali) et UFC.",
     images: img("match-day"),
     art: 3,
+  },
+  {
+    slug: "easy-deutsch-academy",
+    title: "Easy Deutsch Academy",
+    category: "Habillage & grand format",
+    format: "Bâche 200 × 69 cm et affiche 70 × 45 cm",
+    summary: "Bâche de façade et affiche pour Easy Deutsch Academy, école de langues et de soutien scolaire.",
+    concept:
+      "Faire comprendre de loin ce que propose l'école : les langues enseignées, le soutien scolaire et le calcul mental, avec un numéro de téléphone lisible depuis la rue.",
+    identity:
+      "Les couleurs du drapeau allemand en accent, la porte de Brandebourg et la tour Eiffel pour évoquer le voyage, une rangée de drapeaux pour l'anglais, le français, l'espagnol, le chinois et l'allemand, et des textes en arabe, en allemand et en français.",
+    palette: [
+      { name: "Noir", hex: "#020202" },
+      { name: "Rouge", hex: "#DD0000" },
+      { name: "Jaune or", hex: "#FFCE00" },
+      { name: "Bleu profond", hex: "#132E72" },
+    ],
+    results: "2 supports prêts pour l'impression : une bâche de 200 × 69 cm et une affiche de 70 × 45 cm.",
+    images: img("easy-deutsch-academy"),
+    art: 2,
+  },
+  {
+    slug: "copy-home-habillage",
+    title: "Copy Home, habillage",
+    category: "Habillage & grand format",
+    format: "Habillage de façade et de librairie",
+    summary: "Habillage de la façade et de l'espace librairie de Copy Home, papeterie et imprimerie.",
+    concept:
+      "Transformer le local en support de communication : enseigne, bandeaux verticaux et panneaux qui listent les services d'impression et les fournitures scolaires.",
+    identity:
+      "Deux déclinaisons de la marque : une version noire et orange pour l'imprimerie (offset, numérique, grand format, habillage véhicule) et une version orange et lumineuse pour la librairie et la rentrée scolaire, en arabe.",
+    palette: [
+      { name: "Noir", hex: "#010102" },
+      { name: "Orange", hex: "#F7941D" },
+      { name: "Anthracite", hex: "#49494B" },
+      { name: "Blanc", hex: "#FCFDFC" },
+    ],
+    results: "2 maquettes d'habillage complètes, prêtes pour l'impression : face imprimerie et face librairie.",
+    images: img("copy-home-habillage"),
+    art: 6,
+  },
+  {
+    slug: "marketing-digital",
+    title: "Marketing digital",
+    category: "Réseaux sociaux",
+    format: "Publications carrées 1:1",
+    summary: "Publications pour des agences de marketing, une session en ligne et un programme e‑commerce.",
+    concept:
+      "Présenter une agence ou un événement avec une photo de personne, un titre fort et les informations essentielles : thèmes, date, inscription.",
+    identity:
+      "Formes arrondies et cadres inclinés autour des portraits, aplats de couleur franche (violet, bleu pétrole, turquoise) et boutons d'appel à l'action bien visibles.",
+    palette: [
+      { name: "Turquoise profond", hex: "#064544" },
+      { name: "Violet", hex: "#3928A5" },
+      { name: "Turquoise", hex: "#038AA2" },
+      { name: "Jaune", hex: "#F5B820" },
+    ],
+    results: "4 publications : agence créative, session de marketing digital, programme e‑commerce et agence marketing.",
+    images: img("marketing-digital"),
+    art: 5,
+  },
+  {
+    slug: "sante-medical",
+    title: "Santé & médical",
+    category: "Réseaux sociaux",
+    format: "Publications carrées et 4:5",
+    summary: "Publications pour des centres de santé et services médicaux.",
+    concept: "Inspirer confiance : des soignants souriants, la liste des services et un moyen simple de prendre rendez‑vous.",
+    identity:
+      "Bleu médical et blanc, portraits détourés dans des formes arrondies, pictogrammes discrets (cœur, croix) et mise en page aérée.",
+    palette: [
+      { name: "Bleu", hex: "#0666B6" },
+      { name: "Bleu clair", hex: "#3997D9" },
+      { name: "Bleu pâle", hex: "#B9C8D8" },
+      { name: "Blanc", hex: "#FCFDFD" },
+    ],
+    results: "2 publications : centre médical et services de santé ouverts 7 j/7.",
+    images: img("sante-medical"),
+    art: 4,
+  },
+  {
+    slug: "voyage-distribution",
+    title: "Voyage & distribution",
+    category: "Design publicitaire",
+    format: "Publications carrées 1:1",
+    summary: "Publications pour une agence de voyage et pour Roxa Distribution, spécialiste des machines à café.",
+    concept:
+      "Rendre une offre concrète : des formules de voyage comparées côte à côte, ou une gamme de machines avec la liste des services proposés.",
+    identity:
+      "Voyage : bleu nuit et jaune orangé, monuments dans des médaillons et trois formules avec leur prix. Roxa Distribution : orange vif, grains de café, machines détourées et cases cochées pour chaque service.",
+    palette: [
+      { name: "Orange", hex: "#F6A316" },
+      { name: "Bleu nuit", hex: "#283170" },
+      { name: "Orange vif", hex: "#F26B1D" },
+      { name: "Gris clair", hex: "#E8E5E4" },
+    ],
+    results: "2 publications : offres de voyage Atlas Airways et services de Roxa Distribution.",
+    images: img("voyage-distribution"),
+    art: 7,
   },
   {
     slug: "ain-saiss",

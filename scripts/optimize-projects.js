@@ -26,7 +26,21 @@ const manifest = {
     "poste social media/Kvaratskhelia.jpg",
     "poste social media/UFC.jpg",
     "poste social media/khamazt.jpg",
+    "post/NEXT MATCH.png",
   ],
+  "easy-deutsch-academy": [
+    "Habillage/Easy_Deutsch_Academy_200x69cm_print.jpg",
+    "Habillage/affiche-70x45.jpg",
+  ],
+  "copy-home-habillage": ["Habillage/face-imprimée.jpg", "Habillage/bibliothèque.jpg"],
+  "marketing-digital": [
+    "post/CREATIVE.png",
+    "post/DIGITAL MARKETING.png",
+    "post/E-COMMERCE STRATEGIES .png",
+    "post/Marketing 2025.png",
+  ],
+  "sante-medical": ["post/post A1.jpg", "post/POST TABIB 3.jpg"],
+  "voyage-distribution": ["post/ATLAS AIRWAYS.png", "post/roxadistribution.png"],
   "ain-saiss": [
     "poste social media/Plan de travail 2.png",
     "poste social media/Plan de travail 1.jpg",
@@ -136,7 +150,10 @@ async function palette(buffers) {
       const input = path.join(SRC, files[i]);
       before += fs.statSync(input).size;
       const name = `${String(i + 1).padStart(2, "0")}.webp`;
-      const info = await sharp(input).rotate().resize(MAX, MAX, { fit: "inside", withoutEnlargement: true })
+      // Wide banners (e.g. 200x69 cm) get more pixels so their text stays readable
+      const meta = await sharp(input).metadata();
+      const max = meta.width / meta.height > 2 ? 2600 : MAX;
+      const info = await sharp(input).rotate().resize(max, max, { fit: "inside", withoutEnlargement: true })
         .webp({ quality: QUALITY, effort: 5 }).toFile(path.join(dir, name));
       after += info.size;
       images.push({ src: `/images/projets/${slug}/${name}`, w: info.width, h: info.height });

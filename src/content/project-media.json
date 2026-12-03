@@ -45,24 +45,199 @@
         "src": "/images/projets/match-day/09.webp",
         "w": 1080,
         "h": 1350
+      },
+      {
+        "src": "/images/projets/match-day/10.webp",
+        "w": 1080,
+        "h": 1080
       }
     ],
     "palette": [
       {
-        "name": "Rouge",
-        "hex": "#FB0204"
+        "name": "Noir",
+        "hex": "#181616"
       },
       {
-        "name": "Bleu",
-        "hex": "#0204A9"
+        "name": "Rouge",
+        "hex": "#FB0204"
       },
       {
         "name": "Blanc",
         "hex": "#FCFCFC"
       },
       {
+        "name": "Bleu",
+        "hex": "#0204A9"
+      }
+    ]
+  },
+  "easy-deutsch-academy": {
+    "images": [
+      {
+        "src": "/images/projets/easy-deutsch-academy/01.webp",
+        "w": 2600,
+        "h": 897
+      },
+      {
+        "src": "/images/projets/easy-deutsch-academy/02.webp",
+        "w": 1800,
+        "h": 1158
+      }
+    ],
+    "palette": [
+      {
+        "name": "Blanc",
+        "hex": "#FDFDFD"
+      },
+      {
+        "name": "Bleu",
+        "hex": "#57C4E9"
+      },
+      {
         "name": "Noir",
-        "hex": "#191616"
+        "hex": "#020202"
+      },
+      {
+        "name": "Bleu profond",
+        "hex": "#132E72"
+      }
+    ]
+  },
+  "copy-home-habillage": {
+    "images": [
+      {
+        "src": "/images/projets/copy-home-habillage/01.webp",
+        "w": 1484,
+        "h": 1800
+      },
+      {
+        "src": "/images/projets/copy-home-habillage/02.webp",
+        "w": 1441,
+        "h": 1800
+      }
+    ],
+    "palette": [
+      {
+        "name": "Anthracite",
+        "hex": "#49494B"
+      },
+      {
+        "name": "Noir",
+        "hex": "#010102"
+      },
+      {
+        "name": "Blanc",
+        "hex": "#FCFDFC"
+      },
+      {
+        "name": "Orange",
+        "hex": "#F6B488"
+      }
+    ]
+  },
+  "marketing-digital": {
+    "images": [
+      {
+        "src": "/images/projets/marketing-digital/01.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/marketing-digital/02.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/marketing-digital/03.webp",
+        "w": 1080,
+        "h": 1080
+      },
+      {
+        "src": "/images/projets/marketing-digital/04.webp",
+        "w": 1080,
+        "h": 1080
+      }
+    ],
+    "palette": [
+      {
+        "name": "Turquoise profond",
+        "hex": "#064544"
+      },
+      {
+        "name": "Bleu",
+        "hex": "#3928A5"
+      },
+      {
+        "name": "Gris clair",
+        "hex": "#D8D8D8"
+      },
+      {
+        "name": "Turquoise",
+        "hex": "#038AA2"
+      }
+    ]
+  },
+  "sante-medical": {
+    "images": [
+      {
+        "src": "/images/projets/sante-medical/01.webp",
+        "w": 1800,
+        "h": 1798
+      },
+      {
+        "src": "/images/projets/sante-medical/02.webp",
+        "w": 1440,
+        "h": 1800
+      }
+    ],
+    "palette": [
+      {
+        "name": "Blanc",
+        "hex": "#FCFDFD"
+      },
+      {
+        "name": "Bleu",
+        "hex": "#0666B6"
+      },
+      {
+        "name": "Bleu pâle",
+        "hex": "#B9C8D8"
+      },
+      {
+        "name": "Bleu 2",
+        "hex": "#3997D9"
+      }
+    ]
+  },
+  "voyage-distribution": {
+    "images": [
+      {
+        "src": "/images/projets/voyage-distribution/01.webp",
+        "w": 650,
+        "h": 650
+      },
+      {
+        "src": "/images/projets/voyage-distribution/02.webp",
+        "w": 1080,
+        "h": 1080
+      }
+    ],
+    "palette": [
+      {
+        "name": "Orange",
+        "hex": "#F6A316"
+      },
+      {
+        "name": "Bleu",
+        "hex": "#283170"
+      },
+      {
+        "name": "Gris clair",
+        "hex": "#E8E5E4"
+      },
+      {
+        "name": "Gris",
+        "hex": "#A9A7A7"
       }
     ]
   },

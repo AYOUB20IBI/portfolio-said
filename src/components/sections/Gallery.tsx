@@ -106,7 +106,7 @@ export function Gallery() {
           </span>
         </h2>
         <p className="body-3 text-paper/70 md:col-span-4 md:text-lg">
-          Posts pour les réseaux sociaux, flyers et menus : filtrez par catégorie et cliquez sur un visuel pour
+          Posts pour les réseaux sociaux, flyers, menus et habillage : filtrez par catégorie et cliquez sur un visuel pour
           le voir en grand.
         </p>
       </div>
